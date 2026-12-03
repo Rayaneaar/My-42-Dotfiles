@@ -5,7 +5,7 @@ vim.o.background = "dark"
 vim.g.colors_name = "kitty-match"
 
 local p = {}
-local f = io.open(vim.fn.expand("~/.config/kitty/solitude.conf"))
+local f = io.open(vim.fn.expand("~/.config/kitty/current-colors.conf"))
 if f then
   for line in f:lines() do
     local k, v = line:match("^(%S+)%s+(#%x%x%x%x%x%x)")
@@ -138,3 +138,13 @@ local G = {
   GitSignsAdd = { fg = p.color2 }, GitSignsChange = { fg = a }, GitSignsDelete = { fg = p.color1 },
 }
 for name, opts in pairs(G) do vim.api.nvim_set_hl(0, name, opts) end
+
+-- other occurrences of the word under the cursor: soft accent tint instead of white
+local ref  = mix(bg, a, 0.18)
+local refw = mix(bg, a, 0.28)
+for _, g in ipairs({ "LspReferenceText", "LspReferenceRead", "IlluminatedWordText", "IlluminatedWordRead", "SnacksWord" }) do
+  vim.api.nvim_set_hl(0, g, { bg = ref })
+end
+for _, g in ipairs({ "LspReferenceWrite", "IlluminatedWordWrite" }) do
+  vim.api.nvim_set_hl(0, g, { bg = refw })
+end
